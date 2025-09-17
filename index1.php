@@ -1,8 +1,8 @@
 <?php
 $produtos = [
-    1 => ["Nome" => "Cerveja", "ML" => "600", "Subtotal" => 10.90],
-    2 => ["Nome" => "Destilado", "ML" => "250", "Subtotal" => 8.90],
-    3 => ["Nome" => "Sem Álcool", "ML" => "350", "Subtotal" => 5.00]
+    1 => ["Nome" => "Stela", "ML" => "600", "Subtotal" => 10.90],
+    2 => ["Nome" => "Beats", "ML" => "269", "Subtotal" => 8.90],
+    3 => ["Nome" => "Água", "ML" => "350", "Subtotal" => 5.00]
 ];
 $id = $_GET['id'] ?? 1;
 $produto = $produtos[$id];
@@ -51,15 +51,20 @@ $produto = $produtos[$id];
 
     <section id="produtos">
         <h2>Produtos</h2>
-        <?php foreach ($produtos as $id => $produto): ?>
-            <div class="grid"></div>
-            <h3><?= $produto['Nome'] ?></h3>
-            <p><?= $produto['ML'] ?> ml </p>
-            <Strong>R$ <?php echo number_format((float)($produto['Subtotal'] ?? 0), 2, ',', '.');?></Strong>
-            <a href="produto.php?id=<?= $id ?>">Ver detalhes</a>
-            </div>
-        <?php endforeach; ?>
-    </section>
+        <div class="grid">
+    <?php foreach ($produtos as $id => $produto): ?>
+      <article class="card produto">
+        <h3 class="produto-nome"><?= ($produto['Nome']) ?></h3>
+        <p class="produto-ml"><?= (int)$produto['ML'] ?> ml</p>
+
+        <div class="produto-footer">
+          <span class="preco">R$ <?= number_format((float)($produto['Subtotal'] ?? 0), 2, ',', '.') ?></span>
+          <a class="btn" href="produto.php?id=<?= $id ?>">Ver detalhes</a>
+        </div>
+      </article>
+    <?php endforeach; ?>
+  </div>
+</section>
 
     <section id="sobre">
         <h2>Sobre</h2>
